@@ -161,7 +161,11 @@ async fn generate_model(prompt: String) -> anyhow::Result<TextToCad> {
         .create_text_to_cad(
             Some(false),
             kittycad::types::FileExportFormat::Stl,
-            &kittycad::types::TextToCadCreateBody { prompt },
+            &kittycad::types::TextToCadCreateBody {
+                prompt,
+                kcl_version: None,
+                project_name: None,
+            },
         )
         .await?;
 
